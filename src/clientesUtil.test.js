@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { prepararClientes, iniciais } from './clientesUtil'
+import { prepararClientes, iniciais, clientesVisiveis } from './clientesUtil'
 
 describe('iniciais', () => {
   it('pega a primeira letra de até duas palavras', () => {
@@ -42,5 +42,24 @@ describe('prepararClientes', () => {
   it('marca exemplos', () => {
     const [c] = prepararClientes([{ nome: 'A', logo: '/a.svg', exemplo: true }])
     expect(c.exemplo).toBe(true)
+  })
+})
+
+describe('clientesVisiveis', () => {
+  const lista = [
+    { nome: 'Real', logo: '/real.svg' },
+    { nome: 'Exemplo', logo: '/ex.svg', exemplo: true },
+  ]
+  it('no site publicado esconde os clientes de EXEMPLO', () => {
+    expect(clientesVisiveis(lista, false).map(c => c.nome)).toEqual(['Real'])
+  })
+  it('em desenvolvimento mostra os exemplos para dar para ver o layout', () => {
+    expect(clientesVisiveis(lista, true).map(c => c.nome)).toEqual(['Real', 'Exemplo'])
+  })
+  it('se só sobrarem exemplos no site publicado, a lista fica vazia (a seção some)', () => {
+    expect(clientesVisiveis([lista[1]], false)).toEqual([])
+  })
+  it('lista inválida vira vazia', () => {
+    expect(clientesVisiveis(null, false)).toEqual([])
   })
 })
