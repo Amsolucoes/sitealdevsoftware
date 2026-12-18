@@ -119,17 +119,8 @@ export function LojaAcessorios() {
         </div>
       </header>
 
-      <div className="loja-hero">
-        <h1>Compras</h1>
-        <p>Acessórios para o seu negócio: leitor de código de barras, impressora fiscal e impressora de etiquetas — compatíveis com o sistema.</p>
-        <div className="loja-busca-wrap">
-          <input
-            className="loja-busca-input"
-            placeholder="Buscar por nome, descrição ou tipo..."
-            value={busca}
-            onChange={e => setBusca(e.target.value)}
-          />
-        </div>
+      <div className="loja-barra">
+        <h1 className="sr-only">Compras</h1>
         {tipos.length > 0 && (
           <div className="loja-chips-wrap" ref={chipsRef} role="group" aria-label="Filtrar por tipo de produto">
             <button
@@ -149,6 +140,15 @@ export function LojaAcessorios() {
             ))}
           </div>
         )}
+        <div className="loja-busca-wrap">
+          <input
+            className="loja-busca-input"
+            aria-label="Buscar produtos"
+            placeholder="Buscar produto..."
+            value={busca}
+            onChange={e => setBusca(e.target.value)}
+          />
+        </div>
       </div>
 
       {carregando ? (
