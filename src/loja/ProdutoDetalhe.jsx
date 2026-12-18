@@ -3,6 +3,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom'
 import { apiGet, apiPost, fmt } from './api'
 import { carregarCarrinho, salvarCarrinho } from './carrinho'
 import { Estrelas } from './LojaAcessorios'
+import { BotaoTema } from '../BotaoTema'
 import './loja.css'
 
 export function ProdutoDetalhe() {
@@ -109,7 +110,7 @@ export function ProdutoDetalhe() {
         <Header />
         <p className="loja-msg loja-erro">{erro || 'Produto não encontrado.'}</p>
         <div style={{ textAlign: 'center' }}>
-          <Link to="/loja" className="btn-ghost">← Voltar para a loja</Link>
+          <Link to="/loja" className="btn-ghost">← Voltar para Compras</Link>
         </div>
       </div>
     )
@@ -133,7 +134,7 @@ export function ProdutoDetalhe() {
       <Header />
 
       <div className="produto-detalhe-wrap">
-        <Link to="/loja" className="produto-voltar">← Voltar para a loja</Link>
+        <Link to="/loja" className="produto-voltar">← Voltar para Compras</Link>
 
         <div className="produto-detalhe-grid">
           <div className="produto-galeria">
@@ -324,7 +325,10 @@ function Header() {
         <img src="/logo-aldevsoftware-padrao.png" alt="AL Dev Software" className="nav-logo-mark" />
         AL Dev Software
       </Link>
-      <Link to="/loja" className="loja-carrinho-btn">🛒 Ver loja</Link>
+      <div className="loja-header-acoes">
+        <BotaoTema />
+        <Link to="/loja" className="loja-carrinho-btn">🛒 Compras</Link>
+      </div>
     </header>
   )
 }

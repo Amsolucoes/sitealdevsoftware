@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { apiGet, apiPost, fmt } from './api'
 import { carregarCarrinho, salvarCarrinho } from './carrinho'
+import { BotaoTema } from '../BotaoTema'
 import './loja.css'
 
 function formatarCep(v) {
@@ -342,7 +343,7 @@ export function CheckoutAcessorios() {
       <Header />
       <div className="checkout-wrap">
         <form className="checkout-form" onSubmit={irParaPagamento}>
-          <Link to="/loja" className="produto-voltar">← Voltar para a loja</Link>
+          <Link to="/loja" className="produto-voltar">← Voltar para Compras</Link>
           <h2>Seus dados</h2>
           <div className="checkout-row">
             <input placeholder="Nome completo" value={form.nome}
@@ -425,6 +426,7 @@ function Header() {
         <img src="/logo-aldevsoftware-padrao.png" alt="AL Dev Software" className="nav-logo-mark" />
         AL Dev Software
       </Link>
+      <BotaoTema />
     </header>
   )
 }
