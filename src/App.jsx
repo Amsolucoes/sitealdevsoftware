@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { BotaoTema } from './BotaoTema'
+import { Clientes } from './Clientes'
 
 const WHATS = '5567982036545'
 const WHATS_MSG = encodeURIComponent('Olá! Vim pelo site e quero saber mais sobre os sistemas da AL Dev Software.')
@@ -665,6 +666,7 @@ function Home() {
       <Product />
       <Telas />
       <Perfis />
+      <Clientes />
       <Pricing />
       <Faq />
       <Contact />
