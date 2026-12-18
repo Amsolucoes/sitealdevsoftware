@@ -366,49 +366,121 @@ function Telas() {
 
 function Perfis() {
   useReveal()
+  // Cada perfil: icon, nome, desc, linhas [[rótulo, texto]] e (opcional) badge.
   const perfis = [
     {
-      icon: '👕', nome: 'Vestuário',
-      desc: 'Para lojas de roupas em geral.',
-      categorias: 'Camiseta, Calça, Vestido, Blusa, Bermuda, Casaco',
-      tamanho: 'Letra (PP a XG) ou Número (32 a 46), automático por categoria',
-      cor: 'Sim',
+      icon: '👕', nome: 'Vestuário', desc: 'Para lojas de roupas em geral.',
+      linhas: [
+        ['Categorias', 'Camiseta, Calça, Vestido, Blusa, Bermuda, Casaco'],
+        ['Tamanho', 'Letra (PP a XG) ou Número (32 a 46), automático por categoria'],
+        ['Cor / variação', 'Sim'],
+      ],
     },
     {
-      icon: '💍', nome: 'Bijuterias e Acessórios',
-      desc: 'Para semi joias, bijuterias e acessórios.',
-      categorias: 'Semi Joias, Colares, Brincos, Anéis, Pulseiras',
-      tamanho: 'Sem tamanho (controle por cor/modelo)',
-      cor: 'Sim',
+      icon: '💍', nome: 'Bijuterias e Acessórios', desc: 'Para semi joias, bijuterias e acessórios.',
+      linhas: [
+        ['Categorias', 'Semi Joias, Colares, Brincos, Anéis, Pulseiras'],
+        ['Tamanho', 'Sem tamanho (controle por cor/modelo)'],
+        ['Cor / variação', 'Sim'],
+      ],
     },
     {
-      icon: '👟', nome: 'Sapataria',
-      desc: 'Para calçados e sapatarias.',
-      categorias: 'Tênis, Sapato, Sandália, Bota, Chinelo',
-      tamanho: 'Número (33 a 44)',
-      cor: 'Sim',
+      icon: '👟', nome: 'Sapataria', desc: 'Para calçados e sapatarias.',
+      linhas: [
+        ['Categorias', 'Tênis, Sapato, Sandália, Bota, Chinelo'],
+        ['Tamanho', 'Número (33 a 44)'],
+        ['Cor / variação', 'Sim'],
+      ],
     },
     {
-      icon: '🐾', nome: 'Pet Shop',
-      desc: 'Para pet shops: ração a granel, petiscos e acessórios.',
-      categorias: 'Ração, Petiscos, Brinquedos, Higiene, Acessórios, Medicamentos',
-      tamanho: 'Sem tamanho (controle por peso/embalagem)',
-      cor: 'Não',
+      icon: '🐾', nome: 'Pet Shop', desc: 'Para pet shops: ração a granel, petiscos e acessórios.',
+      linhas: [
+        ['Categorias', 'Ração, Petiscos, Brinquedos, Higiene, Acessórios, Medicamentos'],
+        ['Tamanho', 'Sem tamanho (controle por peso/embalagem)'],
+        ['Cor / variação', 'Não'],
+      ],
     },
     {
-      icon: '🧱', nome: 'Material de Construção',
-      desc: 'Para lojas de materiais de construção e ferragens.',
-      categorias: 'Cimento, Tijolos, Tintas, Hidráulica, Elétrica, Ferramentas',
-      tamanho: 'Sem tamanho',
-      cor: 'Não',
+      icon: '🧱', nome: 'Material de Construção', desc: 'Para lojas de materiais de construção e ferragens.',
+      linhas: [
+        ['Categorias', 'Cimento, Tijolos, Tintas, Hidráulica, Elétrica, Ferramentas'],
+        ['Tamanho', 'Sem tamanho'],
+        ['Cor / variação', 'Não'],
+      ],
     },
     {
       icon: '🔧', nome: 'Oficina / Auto Peças', badge: 'novo',
       desc: 'Para oficinas mecânicas e lojas de autopeças, pneus e acessórios.',
-      categorias: 'Peças, Óleo e Lubrificantes, Pneus e Rodas, Baterias, Ferramentas',
-      tamanho: 'Sem tamanho (controle por peça/modelo)',
-      cor: 'Não',
-      extra: 'Inclui o módulo Ordem de Serviço: checklist de inspeção, orçamento por veículo e comissão de mecânicos.',
+      linhas: [
+        ['Categorias', 'Peças, Óleo e Lubrificantes, Pneus e Rodas, Baterias, Ferramentas'],
+        ['Tamanho', 'Sem tamanho (controle por peça/modelo)'],
+        ['Cor / variação', 'Não'],
+        ['Módulo extra', 'Inclui o módulo Ordem de Serviço: checklist de inspeção, orçamento por veículo e comissão de mecânicos.'],
+      ],
+    },
+    {
+      icon: '🏪', nome: 'Conveniência', desc: 'Para mercadinhos, lanchonetes e lojas de conveniência.',
+      linhas: [
+        ['Categorias', 'Bebidas, Mercearia, Snacks e Doces, Higiene, Limpeza'],
+        ['Tamanho', 'Sem tamanho (controle por unidade/embalagem)'],
+        ['Cor / variação', 'Não'],
+      ],
+    },
+    {
+      icon: '💈', nome: 'Barbearia', desc: 'Para barbearias com agenda e produtos de venda.',
+      linhas: [
+        ['Serviços', 'Corte, Barba, Sobrancelha, Corte + Barba'],
+        ['Controle', 'Agenda, clientes, planos de assinatura e comissão por profissional'],
+        ['Produtos', 'Pomadas, óleos e cosméticos, com estoque'],
+      ],
+    },
+    {
+      icon: '💇‍♀️', nome: 'Salão de Beleza', desc: 'Para salões, estúdios e clínicas de estética.',
+      linhas: [
+        ['Serviços', 'Corte, Escova, Coloração, Hidratação, Manicure e Pedicure'],
+        ['Controle', 'Agenda, clientes, planos de assinatura e comissão por profissional'],
+        ['Produtos', 'Cosméticos e itens de revenda, com estoque'],
+      ],
+    },
+    {
+      icon: '🐶', nome: 'Banho e Tosa', desc: 'Para pet shops de banho e tosa com agenda.',
+      linhas: [
+        ['Serviços', 'Banho, Tosa, Hidratação, Corte de unhas'],
+        ['Controle', 'Agenda, clientes, planos de assinatura (pacotes de banho) e comissões'],
+        ['Produtos', 'Itens de revenda, com estoque'],
+      ],
+    },
+    {
+      icon: '🏡', nome: 'Chácara / Temporada', desc: 'Para chácaras, pousadas e imóveis de temporada.',
+      linhas: [
+        ['Controle', 'Reservas por data, clientes e agenda de ocupação'],
+        ['Financeiro', 'Recebimentos e despesas de cada reserva'],
+        ['Módulo extra', 'Usa o módulo Reservas (chácara/temporada).'],
+      ],
+    },
+    {
+      icon: '🎓', nome: 'Turmas', desc: 'Para escolas, academias e aulas em grupo.',
+      linhas: [
+        ['Controle', 'Turmas, alunos, horários e mensalidades'],
+        ['Financeiro', 'Cobrança e recebimentos por aluno'],
+        ['Módulo extra', 'Usa o módulo Turmas / aulas em grupo.'],
+      ],
+    },
+    {
+      icon: '🛡️', nome: 'Corretora de Seguros', desc: 'Para corretoras e agências de seguros.',
+      linhas: [
+        ['Controle', 'Clientes, seguros e renovações'],
+        ['Financeiro', 'Comissões e recebimentos'],
+        ['Módulo extra', 'Usa o módulo Corretora.'],
+      ],
+    },
+    {
+      icon: '💰', nome: 'Financeiro Puro', desc: 'Controle financeiro, sem loja e sem vender produtos.',
+      linhas: [
+        ['Controle', 'Contas a pagar e a receber, contas bancárias e transferências'],
+        ['Cartão', 'Cartão de crédito com fatura, parcelamento e juros'],
+        ['Painel', 'Dashboard com previsão do mês'],
+      ],
     },
   ]
   return (
@@ -420,7 +492,7 @@ function Perfis() {
       </div>
       <div className="perfis-grid">
         {perfis.map((p, i) => (
-          <div className="perfil-card reveal" key={i} style={{ transitionDelay: `${i * 80}ms` }}>
+          <div className="perfil-card reveal" key={i} style={{ transitionDelay: `${(i % 3) * 80}ms` }}>
             <div className="perfil-head">
               <span className="perfil-icon">{p.icon}</span>
               {p.badge && <span className="perfil-badge">{p.badge}</span>}
@@ -428,32 +500,18 @@ function Perfis() {
             <h3>{p.nome}</h3>
             <p className="perfil-desc">{p.desc}</p>
             <div className="perfil-rows">
-              <div className="perfil-row">
-                <span className="perfil-key">Categorias</span>
-                <span className="perfil-val">{p.categorias}</span>
-              </div>
-              <div className="perfil-row">
-                <span className="perfil-key">Tamanho</span>
-                <span className="perfil-val">{p.tamanho}</span>
-              </div>
-              <div className="perfil-row">
-                <span className="perfil-key">Cor / variação</span>
-                <span className="perfil-val">{p.cor}</span>
-              </div>
-              {p.extra && (
-                <div className="perfil-row">
-                  <span className="perfil-key">Módulo extra</span>
-                  <span className="perfil-val">{p.extra}</span>
+              {p.linhas.map(([chave, valor]) => (
+                <div className="perfil-row" key={chave}>
+                  <span className="perfil-key">{chave}</span>
+                  <span className="perfil-val">{valor}</span>
                 </div>
-              )}
+              ))}
             </div>
           </div>
         ))}
       </div>
       <p className="perfis-note">
-        Também temos perfis prontos para Conveniência, Barbearia, Salão de Beleza, Banho e Tosa,
-        Chácara/Temporada, Turmas, Corretora de Seguros e Financeiro Puro (controle financeiro sem loja).
-        Não achou o seu? A gente cria um perfil sob medida para a sua loja.
+        Não achou o seu ramo? A gente cria um perfil sob medida para a sua loja.
       </p>
     </section>
   )
