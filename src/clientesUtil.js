@@ -29,3 +29,8 @@ export function prepararClientes(lista) {
       exemplo: c.exemplo === true,
     }))
 }
+
+// No site publicado os clientes de EXEMPLO (exemplo: true) não aparecem; em desenvolvimento aparecem, só para ver o layout.
+export function clientesVisiveis(lista, emDesenvolvimento) {
+  return prepararClientes(lista).filter(c => emDesenvolvimento || !c.exemplo)
+}

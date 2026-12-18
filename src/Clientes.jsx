@@ -1,5 +1,5 @@
 import { CLIENTES } from './clientes'
-import { prepararClientes } from './clientesUtil'
+import { clientesVisiveis } from './clientesUtil'
 
 function Cartao({ c }) {
   const conteudo = (
@@ -18,7 +18,7 @@ function Cartao({ c }) {
 }
 
 export function Clientes() {
-  const lista = prepararClientes(CLIENTES)
+  const lista = clientesVisiveis(CLIENTES, import.meta.env.DEV)
   if (lista.length === 0) return null // sem clientes: a seção não aparece
   return (
     <section className="section" id="clientes">
