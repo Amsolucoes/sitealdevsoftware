@@ -183,23 +183,12 @@ function Product() {
             ))}
           </ul>
         </div>
-        <div className="product-panel tema-fixo-escuro reveal">
-          <div className="panel-head">
-            <div className="panel-head-title"><span className="panel-logo" />Minha Loja</div>
-            <span style={{ fontSize: 12, color: 'var(--text-3)', fontFamily: 'JetBrains Mono' }}>hoje</span>
-          </div>
-          <div className="panel-stats">
-            <div className="panel-stat"><div className="v">R$ 1.840</div><div className="l">vendas hoje</div></div>
-            <div className="panel-stat"><div className="v green">23</div><div className="l">produtos</div></div>
-            <div className="panel-stat"><div className="v">8</div><div className="l">clientes</div></div>
-          </div>
-          <div className="panel-rows">
-            <div className="panel-row"><span className="name">Vestido floral (M / Azul)</span><span className="badge">pix</span></div>
-            <div className="panel-row"><span className="name">Calça jeans (40)</span><span className="badge">crédito 3x</span></div>
-            <div className="panel-row"><span className="name">Camiseta básica (G / Preto)</span><span className="badge">dinheiro</span></div>
-            <div className="panel-row"><span className="name">Troca · Bianca Borges</span><span className="badge">+R$ 19,90</span></div>
-          </div>
-        </div>
+        <figure className="sistema-print reveal">
+          <div className="sistema-print-barra" aria-hidden="true"><i /><i /><i /></div>
+          <img src="/telas/dashboard.webp" width="1918" height="1014" loading="lazy" decoding="async"
+            alt="Painel do sistema: vendas do dia e do mês, ticket médio, estoque baixo, assinantes e vendas recentes" />
+          <figcaption>Painel do sistema (dados de demonstração)</figcaption>
+        </figure>
       </div>
     </div>
   )
@@ -225,6 +214,12 @@ const PLANS = [
   },
 ]
 
+const TELAS = [
+  { arquivo: 'caixa', titulo: 'Caixa (PDV)', w: 503, h: 989, alt: 'Tela do Caixa no celular: busca de produto, cliente, desconto e forma de pagamento' },
+  { arquivo: 'produtos', titulo: 'Produtos', w: 504, h: 990, alt: 'Tela de Produtos no celular: lista com foto, categoria, custo, venda e estoque' },
+  { arquivo: 'clientes', titulo: 'Clientes', w: 499, h: 911, alt: 'Tela de Clientes no celular: total de clientes, crédito na loja e histórico de compras' },
+]
+
 function Telas() {
   useReveal()
   return (
@@ -232,133 +227,22 @@ function Telas() {
       <div className="reveal">
         <div className="section-eyebrow">por dentro do sistema</div>
         <h2 className="section-title">Veja como é por dentro.</h2>
-        <p className="section-lead">Telas reais do dia a dia, direto do celular: caixa, cadastro de produtos e controle de estoque.</p>
+        <p className="section-lead">Telas reais do dia a dia, direto do celular: caixa, produtos e clientes (dados de demonstração).</p>
       </div>
 
       <div className="telas-grid">
-        {/* Caixa */}
-        <div className="tela reveal">
-          <div className="tela-label"><span className="tela-dot" /> Caixa (PDV)</div>
-          <div className="tela-frame tema-fixo-escuro">
-            <div className="tela-inner">
-              <div className="tela-scroll">
-                <div className="cx-demo">
-                  <div className="cx-demo-headrow">
-                    <span className="cx-demo-head">Caixa</span>
-                    <span className="cx-demo-troca">🔄 Troca</span>
-                  </div>
-                  <div className="cx-demo-search"><i>🔍</i> Buscar produto...</div>
-                  <div className="cx-demo-cart">
-                    <div className="cx-demo-item">
-                      <div><div className="cx-demo-name">Vestido floral (M / Azul)</div><div className="cx-demo-stock">estoque: 6 un.</div></div>
-                      <div className="cx-demo-qty">1</div>
-                      <div className="cx-demo-price">R$ 119,90</div>
-                    </div>
-                    <div className="cx-demo-item">
-                      <div><div className="cx-demo-name">Calça jeans (40)</div><div className="cx-demo-stock">estoque: 12 un.</div></div>
-                      <div className="cx-demo-qty">2</div>
-                      <div className="cx-demo-price">R$ 179,80</div>
-                    </div>
-                  </div>
-                  <div className="cx-demo-block">
-                    <div className="cx-demo-blocklabel">👤 Cliente</div>
-                    <div className="cx-demo-clientbox">Buscar cliente...</div>
-                  </div>
-                  <div className="cx-demo-disc">Desconto: − R$ 10,00</div>
-                  <div className="cx-demo-total">
-                    <span>Total</span><strong>R$ 289,70</strong>
-                  </div>
-                  <div className="cx-demo-block">
-                    <div className="cx-demo-blockhead">
-                      <span className="cx-demo-blocklabel">Forma de pagamento</span>
-                      <span className="cx-demo-twoways">+ 2 formas</span>
-                    </div>
-                    <div className="cx-demo-pays">
-                      <span className="cx-demo-pay">💵<i>Dinheiro</i></span>
-                      <span className="cx-demo-pay active">⚡<i>Pix</i></span>
-                      <span className="cx-demo-pay">💳<i>Crédito</i></span>
-                      <span className="cx-demo-pay">🏦<i>Débito</i></span>
-                    </div>
-                  </div>
-                  <div className="cx-demo-finish">✓ Finalizar venda · R$ 289,70</div>
+        {TELAS.map((t, i) => (
+          <div className="tela reveal" key={t.arquivo} style={{ transitionDelay: `${i * 100}ms` }}>
+            <div className="tela-label"><span className="tela-dot" /> {t.titulo}</div>
+            <div className="tela-frame tema-fixo-escuro">
+              <div className="tela-inner tela-inner-real">
+                <div className="tela-scroll">
+                  <img src={`/telas/${t.arquivo}.webp`} width={t.w} height={t.h} alt={t.alt} loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Produtos */}
-        <div className="tela reveal" style={{ transitionDelay: '100ms' }}>
-          <div className="tela-label"><span className="tela-dot" /> Cadastro de produtos</div>
-          <div className="tela-frame tema-fixo-escuro">
-            <div className="tela-inner">
-              <div className="tela-scroll">
-                <div className="pr-demo">
-                  <div className="cx-demo-head">Novo produto</div>
-                  <div className="pr-demo-field"><label>Nome</label><div className="pr-demo-input">Camiseta Básica</div></div>
-                  <div className="pr-demo-row">
-                    <div className="pr-demo-field"><label>Categoria</label><div className="pr-demo-input">Camiseta</div></div>
-                    <div className="pr-demo-field"><label>Cód. barras</label><div className="pr-demo-input">789100…</div></div>
-                  </div>
-                  <div className="pr-demo-row">
-                    <div className="pr-demo-field"><label>Preço custo</label><div className="pr-demo-input">R$ 38,00</div></div>
-                    <div className="pr-demo-field"><label>Preço venda</label><div className="pr-demo-input">R$ 59,90</div></div>
-                  </div>
-                  <div className="pr-demo-field"><label>Status</label><div className="pr-demo-input">Ativo</div></div>
-                  <div className="pr-demo-vartitle">Variações (Tamanho / Cor)</div>
-                  <div className="pr-demo-grid">
-                    <div className="pr-demo-gridhead"><span>Tam.</span><span>Cor</span><span>Est.</span><span>Mín.</span></div>
-                    <div className="pr-demo-gridrow"><span className="pr-demo-cell">P</span><span className="pr-demo-cell">Preto</span><span className="pr-demo-cell">8</span><span className="pr-demo-cell">2</span></div>
-                    <div className="pr-demo-gridrow"><span className="pr-demo-cell">M</span><span className="pr-demo-cell">Preto</span><span className="pr-demo-cell">5</span><span className="pr-demo-cell">2</span></div>
-                    <div className="pr-demo-gridrow"><span className="pr-demo-cell">G</span><span className="pr-demo-cell">Branco</span><span className="pr-demo-cell">3</span><span className="pr-demo-cell">2</span></div>
-                    <div className="pr-demo-gridrow"><span className="pr-demo-cell">GG</span><span className="pr-demo-cell">Azul</span><span className="pr-demo-cell">6</span><span className="pr-demo-cell">2</span></div>
-                  </div>
-                  <div className="pr-demo-margin">Margem: <strong>+58%</strong> · Lucro: <strong>R$ 21,90</strong></div>
-                  <div className="cx-demo-finish">Salvar produto</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Estoque */}
-        <div className="tela reveal" style={{ transitionDelay: '200ms' }}>
-          <div className="tela-label"><span className="tela-dot" /> Controle de estoque</div>
-          <div className="tela-frame tema-fixo-escuro">
-            <div className="tela-inner">
-              <div className="tela-scroll">
-                <div className="es-demo">
-                  <div className="cx-demo-head">Estoque</div>
-                  <div className="es-demo-tabs">
-                    <span className="es-demo-tab active">Visão geral</span>
-                    <span className="es-demo-tab">Movimentos</span>
-                  </div>
-                  <div className="es-demo-alert">⚠️ 2 produtos com estoque baixo</div>
-                  <div className="es-demo-list">
-                    <div className="es-demo-row">
-                      <div className="es-demo-name">Vestido floral</div>
-                      <div className="es-demo-vars"><span>M/Azul · 6</span><span className="low">P/Rosa · 1</span></div>
-                    </div>
-                    <div className="es-demo-row">
-                      <div className="es-demo-name">Calça jeans</div>
-                      <div className="es-demo-vars"><span>40 · 12</span><span>42 · 7</span></div>
-                    </div>
-                    <div className="es-demo-row">
-                      <div className="es-demo-name">Tênis casual</div>
-                      <div className="es-demo-vars"><span className="low">38 · 4</span><span>39 · 9</span></div>
-                    </div>
-                  </div>
-                  <div className="es-demo-movtitle">Últimos movimentos</div>
-                  <div className="es-demo-mov">
-                    <div className="es-demo-movrow"><span className="in">↓ Entrada</span><span>Calça jeans +10</span></div>
-                    <div className="es-demo-movrow"><span className="out">↑ Saída</span><span>Vestido floral −1</span></div>
-                    <div className="es-demo-movrow"><span className="in">↓ Entrada</span><span>Tênis casual +5</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        ))}
       </div>
     </section>
   )

@@ -564,3 +564,20 @@ a.cliente-card:focus-visible { outline: 2px solid var(--accent-text); outline-of
   .clientes-grid::-webkit-scrollbar { display: none; }
   .cliente-card { flex: 0 0 220px; scroll-snap-align: start; }
 }
+
+/* ---------- PRINTS REAIS DO SISTEMA ---------- */
+.product-inner { grid-template-columns: 1fr; gap: 40px; }
+.product-features { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 32px; }
+.sistema-print {
+  margin: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+  background: #fff; box-shadow: 0 24px 60px -24px var(--shadow);
+}
+.sistema-print-barra { display: flex; gap: 6px; padding: 10px 14px; background: #f1f2f6; border-bottom: 1px solid #e2e4ec; }
+.sistema-print-barra i { width: 9px; height: 9px; border-radius: 50%; background: #cfd2dc; }
+.sistema-print img { display: block; width: 100%; height: auto; }
+.sistema-print figcaption { padding: 9px 14px; font-size: 12px; color: #5b6070; background: #f1f2f6; border-top: 1px solid #e2e4ec; text-align: center; }
+.tela-inner-real { padding: 22px 0 0; background: #fff; }
+.tela-inner-real .tela-scroll { max-height: 460px; padding: 0; scrollbar-color: #c9ccd6 transparent; }
+.tela-inner-real .tela-scroll::-webkit-scrollbar-thumb { background: #c9ccd6; }
+.tela-inner-real img { display: block; width: 100%; height: auto; }
+@media (max-width: 800px) { .product-features { grid-template-columns: 1fr; } }
