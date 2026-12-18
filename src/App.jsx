@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import { BotaoTema } from './BotaoTema'
 
 const WHATS = '5567982036545'
 const WHATS_MSG = encodeURIComponent('Olá! Vim pelo site e quero saber mais sobre os sistemas da AL Dev Software.')
@@ -38,10 +39,14 @@ function Nav() {
         <a href="/loja" className="nav-login">🛒 Compras</a>
         <a href={LINK_ADMIN} target="_blank" rel="noreferrer" className="nav-login">Área administrativa</a>
         <a href={LINK_LOJA} target="_blank" rel="noreferrer" className="nav-cta">Acessar sistema →</a>
+        <BotaoTema />
       </div>
-      <button className="nav-toggle" aria-label="Menu" onClick={() => setAberto(v => !v)}>
-        {aberto ? '✕' : '☰'}
-      </button>
+      <div className="nav-mobile-bar">
+        <BotaoTema />
+        <button className="nav-toggle" aria-label="Menu" onClick={() => setAberto(v => !v)}>
+          {aberto ? '✕' : '☰'}
+        </button>
+      </div>
 
       {aberto && <div className="nav-mobile-overlay" onClick={fechar} />}
       <div className={`nav-mobile${aberto ? ' open' : ''}`}>
@@ -54,6 +59,7 @@ function Nav() {
         <a href="#contato" onClick={fechar}>Contato</a>
         <a href="/loja" onClick={fechar}>🛒 Compras</a>
         <div className="nav-mobile-divider" />
+        <BotaoTema className="tema-toggle-menu" comTexto />
         <a href={LINK_ADMIN} target="_blank" rel="noreferrer" className="nav-mobile-login" onClick={fechar}>Área administrativa</a>
         <a href={LINK_LOJA} target="_blank" rel="noreferrer" className="nav-mobile-cta" onClick={fechar}>Acessar sistema →</a>
       </div>
@@ -80,14 +86,14 @@ function Hero() {
 
       <div className="hero-devices">
         {/* Notebook */}
-        <div className="laptop">
+        <div className="laptop tema-fixo-escuro">
           <div className="laptop-screen">
             <DashboardDemo />
           </div>
           <div className="laptop-base"><div className="laptop-notch" /></div>
         </div>
         {/* iPhone */}
-        <div className="phone">
+        <div className="phone tema-fixo-escuro">
           <div className="phone-notch" />
           <div className="phone-screen">
             <DashboardDemo mobile />
@@ -176,7 +182,7 @@ function Product() {
             ))}
           </ul>
         </div>
-        <div className="product-panel reveal">
+        <div className="product-panel tema-fixo-escuro reveal">
           <div className="panel-head">
             <div className="panel-head-title"><span className="panel-logo" />Minha Loja</div>
             <span style={{ fontSize: 12, color: 'var(--text-3)', fontFamily: 'JetBrains Mono' }}>hoje</span>
@@ -232,7 +238,7 @@ function Telas() {
         {/* Caixa */}
         <div className="tela reveal">
           <div className="tela-label"><span className="tela-dot" /> Caixa (PDV)</div>
-          <div className="tela-frame">
+          <div className="tela-frame tema-fixo-escuro">
             <div className="tela-inner">
               <div className="tela-scroll">
                 <div className="cx-demo">
@@ -283,7 +289,7 @@ function Telas() {
         {/* Produtos */}
         <div className="tela reveal" style={{ transitionDelay: '100ms' }}>
           <div className="tela-label"><span className="tela-dot" /> Cadastro de produtos</div>
-          <div className="tela-frame">
+          <div className="tela-frame tema-fixo-escuro">
             <div className="tela-inner">
               <div className="tela-scroll">
                 <div className="pr-demo">
@@ -317,7 +323,7 @@ function Telas() {
         {/* Estoque */}
         <div className="tela reveal" style={{ transitionDelay: '200ms' }}>
           <div className="tela-label"><span className="tela-dot" /> Controle de estoque</div>
-          <div className="tela-frame">
+          <div className="tela-frame tema-fixo-escuro">
             <div className="tela-inner">
               <div className="tela-scroll">
                 <div className="es-demo">

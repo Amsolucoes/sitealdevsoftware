@@ -3,6 +3,7 @@ import { useNavigate, Link, useSearchParams } from 'react-router-dom'
 import { apiGet, fmt } from './api'
 import { carregarCarrinho, salvarCarrinho } from './carrinho'
 import { agruparTipos, filtrarProdutos, lerTipoDaUrl, escreverTipoNaUrl, tipoExiste } from './filtro'
+import { BotaoTema } from '../BotaoTema'
 import './loja.css'
 
 export function Estrelas({ media, total, tamanho = 13 }) {
@@ -101,9 +102,12 @@ export function LojaAcessorios() {
           <img src="/logo-aldevsoftware-padrao.png" alt="AL Dev Software" className="nav-logo-mark" />
           AL Dev Software
         </a>
-        <button className="loja-carrinho-btn" onClick={() => setMostrarCarrinho(v => !v)}>
-          🛒 Carrinho {qtdCarrinho > 0 && <span className="loja-carrinho-badge">{qtdCarrinho}</span>}
-        </button>
+        <div className="loja-header-acoes">
+          <BotaoTema />
+          <button className="loja-carrinho-btn" onClick={() => setMostrarCarrinho(v => !v)}>
+            🛒 Carrinho {qtdCarrinho > 0 && <span className="loja-carrinho-badge">{qtdCarrinho}</span>}
+          </button>
+        </div>
       </header>
 
       <div className="loja-hero">

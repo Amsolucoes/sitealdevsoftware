@@ -3,6 +3,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom'
 import { apiGet, apiPost, fmt } from './api'
 import { carregarCarrinho, salvarCarrinho } from './carrinho'
 import { Estrelas } from './LojaAcessorios'
+import { BotaoTema } from '../BotaoTema'
 import './loja.css'
 
 export function ProdutoDetalhe() {
@@ -324,7 +325,10 @@ function Header() {
         <img src="/logo-aldevsoftware-padrao.png" alt="AL Dev Software" className="nav-logo-mark" />
         AL Dev Software
       </Link>
-      <Link to="/loja" className="loja-carrinho-btn">🛒 Ver loja</Link>
+      <div className="loja-header-acoes">
+        <BotaoTema />
+        <Link to="/loja" className="loja-carrinho-btn">🛒 Compras</Link>
+      </div>
     </header>
   )
 }

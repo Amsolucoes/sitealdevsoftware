@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { apiGet, apiPost, fmt } from './api'
 import { carregarCarrinho, salvarCarrinho } from './carrinho'
+import { BotaoTema } from '../BotaoTema'
 import './loja.css'
 
 function formatarCep(v) {
@@ -425,6 +426,7 @@ function Header() {
         <img src="/logo-aldevsoftware-padrao.png" alt="AL Dev Software" className="nav-logo-mark" />
         AL Dev Software
       </Link>
+      <BotaoTema />
     </header>
   )
 }
