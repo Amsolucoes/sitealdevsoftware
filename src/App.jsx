@@ -35,7 +35,7 @@ function Nav() {
         <a href="#perfis">Perfis</a>
         <a href="#precos">Preços</a>
         <a href="#duvidas">Dúvidas</a>
-        <a href="/loja" className="nav-login">🛒 Acessórios</a>
+        <a href="/loja" className="nav-login">🛒 Compras</a>
         <a href={LINK_ADMIN} target="_blank" rel="noreferrer" className="nav-login">Área administrativa</a>
         <a href={LINK_LOJA} target="_blank" rel="noreferrer" className="nav-cta">Acessar sistema →</a>
       </div>
@@ -52,7 +52,7 @@ function Nav() {
         <a href="#precos" onClick={fechar}>Preços</a>
         <a href="#duvidas" onClick={fechar}>Dúvidas</a>
         <a href="#contato" onClick={fechar}>Contato</a>
-        <a href="/loja" onClick={fechar}>🛒 Acessórios</a>
+        <a href="/loja" onClick={fechar}>🛒 Compras</a>
         <div className="nav-mobile-divider" />
         <a href={LINK_ADMIN} target="_blank" rel="noreferrer" className="nav-mobile-login" onClick={fechar}>Área administrativa</a>
         <a href={LINK_LOJA} target="_blank" rel="noreferrer" className="nav-mobile-cta" onClick={fechar}>Acessar sistema →</a>
@@ -668,14 +668,20 @@ function Home() {
 }
 
 const TITULO_PADRAO = 'AL Dev Software — Software sob medida e gestão para lojas'
+const TITULO_COMPRAS = 'Compras — AL Dev Software'
+const DESC_PADRAO = document.querySelector('meta[name="description"]')?.getAttribute('content') ?? ''
+const DESC_COMPRAS = 'Compras na AL Dev Software: acessórios compatíveis com o sistema, como leitor de código de barras e impressoras fiscal e de etiquetas.'
 
 export default function App() {
   const { pathname } = useLocation()
   // Título da aba/resultado de busca por página
   useEffect(() => {
-    document.title = pathname.startsWith('/loja')
-      ? 'Loja de acessórios — AL Dev Software'
-      : TITULO_PADRAO
+    const emCompras = pathname.startsWith('/loja')
+    document.title = emCompras ? TITULO_COMPRAS : TITULO_PADRAO
+    const desc = emCompras ? DESC_COMPRAS : DESC_PADRAO
+    document.querySelector('meta[name="description"]')?.setAttribute('content', desc)
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', emCompras ? TITULO_COMPRAS : TITULO_PADRAO)
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', desc)
   }, [pathname])
 
   return (

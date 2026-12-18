@@ -108,8 +108,8 @@ export function LojaAcessorios() {
       </header>
 
       <div className="loja-hero">
-        <h1>Acessórios para o seu negócio</h1>
-        <p>Leitor de código de barras, impressora fiscal e impressora de etiquetas — compatíveis com o sistema.</p>
+        <h1>Compras</h1>
+        <p>Acessórios para o seu negócio: leitor de código de barras, impressora fiscal e impressora de etiquetas — compatíveis com o sistema.</p>
         <div className="loja-busca-wrap">
           <input
             className="loja-busca-input"
