@@ -343,3 +343,24 @@ button.loja-chip {
 button.loja-chip:hover { border-color: var(--amber-border); color: var(--text-1); }
 button.loja-chip.ativo { background: var(--amber); color: #1a1206; border-color: var(--amber); }
 button.loja-chip:focus-visible { box-shadow: 0 0 0 2px var(--amber-border); }
+/* ---- filtro por tipo: contagem, estado vazio e rolagem horizontal no celular ---- */
+.loja-chip-qtd {
+  display: inline-block; min-width: 20px; margin-left: 6px; padding: 0 6px;
+  border-radius: 100px; font-size: 11px; font-weight: 600; line-height: 18px;
+  background: var(--chip-qtd-bg); color: inherit; opacity: 0.85;
+}
+button.loja-chip.vazio { opacity: 0.5; }
+button.loja-chip.ativo .loja-chip-qtd { background: rgba(0,0,0,0.14); }
+.loja-vazio { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.loja-vazio p { margin: 0; color: var(--text-1); font-weight: 500; }
+.loja-vazio small { color: var(--text-3); }
+.loja-vazio-icone { font-size: 32px; opacity: 0.6; }
+@media (max-width: 700px) {
+  .loja-chips-wrap {
+    flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto;
+    margin-left: -18px; margin-right: -18px; padding: 4px 18px 8px;
+    scroll-snap-type: x proximity; scrollbar-width: none;
+  }
+  .loja-chips-wrap::-webkit-scrollbar { display: none; }
+  button.loja-chip { flex: 0 0 auto; scroll-snap-align: start; }
+}

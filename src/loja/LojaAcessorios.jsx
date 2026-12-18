@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate, Link, useSearchParams } from 'react-router-dom'
 import { apiGet, fmt } from './api'
 import { carregarCarrinho, salvarCarrinho } from './carrinho'
+import { agruparTipos, filtrarProdutos, lerTipoDaUrl, escreverTipoNaUrl, tipoExiste } from './filtro'
 import './loja.css'
 
 export function Estrelas({ media, total, tamanho = 13 }) {
@@ -19,7 +20,7 @@ export function Estrelas({ media, total, tamanho = 13 }) {
 
 export function LojaAcessorios() {
   const navigate = useNavigate()
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const [produtos, setProdutos] = useState([])
   const [categorias, setCategorias] = useState([])
   const [carregando, setCarregando] = useState(true)
@@ -27,7 +28,6 @@ export function LojaAcessorios() {
   const [carrinho, setCarrinho] = useState(carregarCarrinho())
   const [mostrarCarrinho, setMostrarCarrinho] = useState(searchParams.get('carrinho') === '1')
   const [busca, setBusca] = useState('')
-  const [categoriaAtiva, setCategoriaAtiva] = useState('')
 
   useEffect(() => {
     apiGet('/api/loja-acessorios/produtos')
@@ -39,18 +39,17 @@ export function LojaAcessorios() {
       .catch(() => {})
   }, [])
 
-  function labelCategoria(chave) {
-    return categorias.find(c => c.chave === chave)?.nome ?? chave
-  }
+  // tipo vem da URL (?tipo=...): dá para compartilhar o link já filtrado
+  const tipos = agruparTipos(produtos, categorias, { busca })
+  const tipoDaUrl = lerTipoDaUrl(searchParams)
+  // enquanto carrega, ou se o link tem um tipo que não existe, mostra "Todos"
+  const tipoAtivo = !carregando && tipoExiste(tipoDaUrl, tipos) ? tipoDaUrl : ''
+  const produtosFiltrados = filtrarProdutos(produtos, categorias, { tipo: tipoAtivo, busca })
+  const nomeTipoAtivo = tipos.find(t => t.chave === tipoAtivo)?.nome ?? ''
 
-  const produtosFiltrados = produtos
-    .filter(p => !categoriaAtiva || p.categoria === categoriaAtiva)
-    .filter(p => {
-      if (!busca.trim()) return true
-      const termo = busca.toLowerCase()
-      return (p.descricao ?? '').toLowerCase().includes(termo) ||
-             labelCategoria(p.categoria).toLowerCase().includes(termo)
-    })
+  function escolherTipo(chave) {
+    setSearchParams(escreverTipoNaUrl(searchParams, chave), { replace: true })
+  }
 
   function adicionarAoCarrinho(produto) {
     setCarrinho(prev => {
@@ -113,24 +112,26 @@ export function LojaAcessorios() {
         <div className="loja-busca-wrap">
           <input
             className="loja-busca-input"
-            placeholder="Buscar por descrição ou categoria..."
+            placeholder="Buscar por nome, descrição ou tipo..."
             value={busca}
             onChange={e => setBusca(e.target.value)}
           />
         </div>
-        {categorias.length > 0 && (
-          <div className="loja-chips-wrap">
+        {tipos.length > 0 && (
+          <div className="loja-chips-wrap" role="group" aria-label="Filtrar por tipo de produto">
             <button
-              className={`loja-chip${categoriaAtiva === '' ? ' ativo' : ''}`}
-              onClick={() => setCategoriaAtiva('')}>
-              Todos
+              className={`loja-chip${tipoAtivo === '' ? ' ativo' : ''}`}
+              aria-pressed={tipoAtivo === ''}
+              onClick={() => escolherTipo('')}>
+              Todos <span className="loja-chip-qtd">{tipos.reduce((n, t) => n + t.total, 0)}</span>
             </button>
-            {categorias.map(c => (
+            {tipos.map(t => (
               <button
-                key={c.id}
-                className={`loja-chip${categoriaAtiva === c.chave ? ' ativo' : ''}`}
-                onClick={() => setCategoriaAtiva(c.chave)}>
-                {c.nome}
+                key={t.chave}
+                className={`loja-chip${tipoAtivo === t.chave ? ' ativo' : ''}${t.total === 0 ? ' vazio' : ''}`}
+                aria-pressed={tipoAtivo === t.chave}
+                onClick={() => escolherTipo(t.chave)}>
+                {t.nome} <span className="loja-chip-qtd">{t.total}</span>
               </button>
             ))}
           </div>
@@ -144,9 +145,18 @@ export function LojaAcessorios() {
       ) : produtos.length === 0 ? (
         <p className="loja-msg">Nenhum produto disponível no momento.</p>
       ) : produtosFiltrados.length === 0 ? (
-        <p className="loja-msg">
-          {busca.trim() ? `Nenhum produto encontrado para "${busca}".` : 'Nenhum produto nesta categoria.'}
-        </p>
+        <div className="loja-msg loja-vazio">
+          <span className="loja-vazio-icone" aria-hidden="true">🔍</span>
+          <p>
+            {tipoAtivo
+              ? `Nenhum produto neste tipo${busca.trim() ? ` para "${busca}"` : ''}.`
+              : `Nenhum produto encontrado para "${busca}".`}
+          </p>
+          {tipoAtivo && nomeTipoAtivo && <small>Tipo: {nomeTipoAtivo}</small>}
+          <button className="btn-ghost" onClick={() => { setBusca(''); escolherTipo('') }}>
+            Ver todos os produtos
+          </button>
+        </div>
       ) : (
         <div className="loja-grid">
           {produtosFiltrados.map(p => {
