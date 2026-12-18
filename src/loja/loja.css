@@ -359,8 +359,9 @@ button.loja-chip.ativo .loja-chip-qtd { background: rgba(0,0,0,0.14); }
   .loja-chips-wrap {
     flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto;
     margin-left: -18px; margin-right: -18px; padding: 4px 18px 8px;
-    scroll-snap-type: x proximity; scrollbar-width: none;
+    scroll-snap-type: x proximity; scroll-padding: 0 18px; scrollbar-width: none;
   }
   .loja-chips-wrap::-webkit-scrollbar { display: none; }
   button.loja-chip { flex: 0 0 auto; scroll-snap-align: start; }
 }
+.loja-chips-wrap { position: relative; }

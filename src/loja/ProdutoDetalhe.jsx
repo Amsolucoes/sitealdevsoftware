@@ -110,7 +110,7 @@ export function ProdutoDetalhe() {
         <Header />
         <p className="loja-msg loja-erro">{erro || 'Produto não encontrado.'}</p>
         <div style={{ textAlign: 'center' }}>
-          <Link to="/loja" className="btn-ghost">← Voltar para a loja</Link>
+          <Link to="/loja" className="btn-ghost">← Voltar para Compras</Link>
         </div>
       </div>
     )
@@ -134,7 +134,7 @@ export function ProdutoDetalhe() {
       <Header />
 
       <div className="produto-detalhe-wrap">
-        <Link to="/loja" className="produto-voltar">← Voltar para a loja</Link>
+        <Link to="/loja" className="produto-voltar">← Voltar para Compras</Link>
 
         <div className="produto-detalhe-grid">
           <div className="produto-galeria">

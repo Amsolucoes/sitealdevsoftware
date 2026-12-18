@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useNavigate, Link, useSearchParams } from 'react-router-dom'
 import { apiGet, fmt } from './api'
 import { carregarCarrinho, salvarCarrinho } from './carrinho'
@@ -29,6 +29,7 @@ export function LojaAcessorios() {
   const [carrinho, setCarrinho] = useState(carregarCarrinho())
   const [mostrarCarrinho, setMostrarCarrinho] = useState(searchParams.get('carrinho') === '1')
   const [busca, setBusca] = useState('')
+  const chipsRef = useRef(null)
 
   useEffect(() => {
     apiGet('/api/loja-acessorios/produtos')
@@ -47,6 +48,14 @@ export function LojaAcessorios() {
   const tipoAtivo = !carregando && tipoExiste(tipoDaUrl, tipos) ? tipoDaUrl : ''
   const produtosFiltrados = filtrarProdutos(produtos, categorias, { tipo: tipoAtivo, busca })
   const nomeTipoAtivo = tipos.find(t => t.chave === tipoAtivo)?.nome ?? ''
+
+  // no celular a linha de chips rola: deixa o tipo escolhido visível (ex.: link compartilhado)
+  useEffect(() => {
+    const wrap = chipsRef.current
+    const ativo = wrap?.querySelector('.loja-chip.ativo')
+    if (!wrap || !ativo) return
+    wrap.scrollTo({ left: ativo.offsetLeft - (wrap.clientWidth - ativo.offsetWidth) / 2, behavior: 'smooth' })
+  }, [tipoAtivo, carregando])
 
   function escolherTipo(chave) {
     setSearchParams(escreverTipoNaUrl(searchParams, chave), { replace: true })
@@ -122,7 +131,7 @@ export function LojaAcessorios() {
           />
         </div>
         {tipos.length > 0 && (
-          <div className="loja-chips-wrap" role="group" aria-label="Filtrar por tipo de produto">
+          <div className="loja-chips-wrap" ref={chipsRef} role="group" aria-label="Filtrar por tipo de produto">
             <button
               className={`loja-chip${tipoAtivo === '' ? ' ativo' : ''}`}
               aria-pressed={tipoAtivo === ''}
