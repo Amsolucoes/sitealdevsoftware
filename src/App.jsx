@@ -132,9 +132,30 @@ function DashboardDemo({ mobile }) {
 }
 
 const OFFERINGS = [
-  { icon: '🧩', title: 'Software sob medida', desc: 'Sistemas, automações e integrações desenhados para o seu processo — não o contrário. Você descreve o problema, a gente entrega a solução.' },
-  { icon: '🛍️', title: 'Sistema de gestão de lojas', desc: 'Plataforma pronta para vestuário, calçados e semi joias: PDV, estoque por variação, trocas, crédito de cliente e relatórios.' },
-  { icon: '🛠️', title: 'Painel administrativo', desc: 'Gerencie várias lojas, faturamento e acessos num painel central, com cobrança automática via Pix e controle de assinaturas.' },
+  {
+    icon: '🧩', title: 'Software sob medida',
+    desc: 'Sistemas, automações e integrações desenhados para o seu processo, não o contrário.',
+    itens: ['Levantamento do seu dia a dia', 'Sistemas web e automações', 'Integrações com o que você já usa', 'Acompanhamento depois da entrega'],
+    link: { href: '#contato', texto: 'Pedir orçamento →' },
+  },
+  {
+    icon: '🛍️', title: 'Sistema de gestão',
+    desc: 'Plataforma pronta para o comércio e para serviços, com perfis já configurados para o seu ramo.',
+    itens: ['PDV (caixa), estoque por variação e trocas', 'Clientes, agenda, planos de assinatura e comissões', 'Financeiro, relatórios e cobrança via Pix', 'Funciona no celular, tablet e computador'],
+    link: { href: '#perfis', texto: 'Ver os perfis →' },
+  },
+  {
+    icon: '🛠️', title: 'Painel administrativo',
+    desc: 'Gerencie várias lojas, faturamento e acessos num painel central.',
+    itens: ['Várias lojas em um só lugar', 'Cobrança automática via Pix', 'Controle de assinaturas e módulos', 'Acessos por perfil de usuário'],
+    link: { href: '#precos', texto: 'Ver os planos →' },
+  },
+  {
+    icon: '🛒', title: 'Compras: acessórios para o seu negócio',
+    desc: 'Nossa loja online com o que a sua operação precisa, compatível com o sistema.',
+    itens: ['Leitor de código de barras', 'Impressoras fiscal e de etiquetas', 'Pagamento por Pix ou cartão em até 12x', 'Frete calculado no pedido'],
+    link: { href: '/loja', texto: 'Ir para Compras →' },
+  },
 ]
 
 function Offerings() {
@@ -143,16 +164,24 @@ function Offerings() {
     <section className="section" id="servicos">
       <div className="reveal">
         <div className="section-eyebrow">o que fazemos</div>
-        <h2 className="section-title">Três formas de tirar a sua operação do papel.</h2>
-        <p className="section-lead">Do código sob medida ao produto pronto para usar amanhã. Você escolhe por onde começar.</p>
+        <h2 className="section-title">Do código sob medida ao sistema pronto para usar.</h2>
+        <p className="section-lead">Desenvolvemos software, oferecemos um sistema de gestão completo e vendemos os acessórios para colocá-lo para rodar. Você escolhe por onde começar.</p>
       </div>
+      <figure className="servicos-vitrine reveal">
+        <img src="/telas/vitrine.webp" width="1100" height="640" loading="lazy" decoding="async"
+          alt="O sistema em uso no celular: telas de Produtos, Caixa e Clientes" />
+      </figure>
       <div className="offerings">
         {OFFERINGS.map((o, i) => (
-          <div className="offer reveal" key={i} style={{ transitionDelay: `${i * 80}ms` }}>
+          <div className="offer reveal" key={i} style={{ transitionDelay: `${(i % 2) * 80}ms` }}>
             <div className="offer-num">0{i + 1}</div>
             <span className="offer-icon">{o.icon}</span>
             <h3>{o.title}</h3>
             <p>{o.desc}</p>
+            <ul className="offer-list">
+              {o.itens.map(t => <li key={t}><span className="c">✓</span>{t}</li>)}
+            </ul>
+            <a className="offer-link" href={o.link.href}>{o.link.texto}</a>
           </div>
         ))}
       </div>
