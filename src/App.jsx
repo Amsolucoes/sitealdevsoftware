@@ -36,8 +36,8 @@ function Nav() {
         <a href="#precos">Preços</a>
         <a href="#duvidas">Dúvidas</a>
         <a href="/loja" className="nav-login">🛒 Acessórios</a>
-        <a href={LINK_ADMIN} target="_blank" rel="noreferrer" className="nav-login">Área do cliente</a>
-        <a href={LINK_LOJA} target="_blank" rel="noreferrer" className="nav-cta">Acessar loja →</a>
+        <a href={LINK_ADMIN} target="_blank" rel="noreferrer" className="nav-login">Área administrativa</a>
+        <a href={LINK_LOJA} target="_blank" rel="noreferrer" className="nav-cta">Acessar sistema →</a>
       </div>
       <button className="nav-toggle" aria-label="Menu" onClick={() => setAberto(v => !v)}>
         {aberto ? '✕' : '☰'}
@@ -54,8 +54,8 @@ function Nav() {
         <a href="#contato" onClick={fechar}>Contato</a>
         <a href="/loja" onClick={fechar}>🛒 Acessórios</a>
         <div className="nav-mobile-divider" />
-        <a href={LINK_ADMIN} target="_blank" rel="noreferrer" className="nav-mobile-login" onClick={fechar}>Área do cliente</a>
-        <a href={LINK_LOJA} target="_blank" rel="noreferrer" className="nav-mobile-cta" onClick={fechar}>Acessar loja →</a>
+        <a href={LINK_ADMIN} target="_blank" rel="noreferrer" className="nav-mobile-login" onClick={fechar}>Área administrativa</a>
+        <a href={LINK_LOJA} target="_blank" rel="noreferrer" className="nav-mobile-cta" onClick={fechar}>Acessar sistema →</a>
       </div>
     </nav>
   )
